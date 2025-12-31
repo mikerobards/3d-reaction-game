@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chronos 3D | Reaction Precision Benchmark</title>
+    <meta
+      name="description"
+      content="A high-precision reaction timer built with Three.js and Vanilla JavaScript."
+    />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;800&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="styles.css" />
+
+    <!-- Three.js CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  </head>
+  <body>
+    <div id="app">
+      <!-- 3D Canvas Container -->
+      <div id="canvas-container"></div>
+
+      <!-- UI Overlay -->
+      <main class="ui-overlay">
+        <header class="header">
+          <h1>CHRONOS<span class="dot">.</span></h1>
+          <p class="subtitle">3D Reaction Benchmark</p>
+        </header>
+
+        <div id="game-screen" class="screen active">
+          <div class="status-indicator" id="status-text">CLICK TO START</div>
+
+          <div class="stats-grid">
+            <div class="stat-card">
+              <span class="label">BEST</span>
+              <span class="value" id="best-time">-- ms</span>
+            </div>
+            <div class="stat-card">
+              <span class="label">AVG</span>
+              <span class="value" id="avg-time">-- ms</span>
+            </div>
+            <div class="stat-card">
+              <span class="label">TRIES</span>
+              <span class="value" id="attempt-count">0</span>
+            </div>
+          </div>
+
+          <div class="instruction-box">
+            <p id="instruction">
+              Wait for the object to turn <span class="text-ready">Green</span>,
+              then click as fast as possible.
+            </p>
+          </div>
+        </div>
+
+        <!-- Reaction Feedback (Floating) -->
+        <div id="feedback-display" class="feedback-container hidden">
+          <h2 id="last-result">240ms</h2>
+          <p id="feedback-message">Impressive speed!</p>
+        </div>
+      </main>
+
+      <!-- Interaction Trigger (Full Screen Invisible Overlay) -->
+      <div id="interaction-trigger"></div>
+    </div>
+
+    <script type="module" src="main.js"></script>
+  </body>
+</html>
